@@ -38,26 +38,24 @@ Para comprobar el cambio ejecuté las pruebas y compilé el proyecto antes y
 después. También consulté las tres monedas en el navegador y comprobé que los
 precios se siguieran mostrando en dólares en el listado y el detalle.
 
+
 ## Publicación en Vercel
 
-**URL pública:** pendiente de publicación.
+**URL pública:** https://pulso-abierto-three.vercel.app/
 
-Importar el repositorio de GitHub en Vercel con el preset Vite. La raíz es la carpeta
-que contiene `package.json`, el comando de build es `npm run build` y la carpeta
-de salida es `dist`. La regla de `vercel.json` entrega `index.html` al abrir
-directamente o recargar una ruta de detalle, como `/criptomonedas/bitcoin`.
+El proyecto se desplegó desde la rama `main` de GitHub con el preset Vite.
+Vercel ejecuta `npm run build` y publica la carpeta `dist`. El archivo
+`vercel.json` permite abrir y recargar directamente rutas como
+`/criptomonedas/bitcoin`.
 
 ## Verificación final
 
-- **Fecha:** 10 de diciembre de 2026.
-- **Pruebas:** `npm run test`, 6 aprobadas.
-- **Build:** `npm run build` completado. Salida generada en `dist/`.
-- **Desarrollo y preview:** recorridos comprobados en Chromium a 360 y 1440 px.
-  Se verificaron la validación, los tres precios, la ida y vuelta entre listado y
-  detalle, la recarga del detalle, el filtro de favoritos y la persistencia al
-  marcar y quitar favoritos. Sin errores de aplicación bloqueantes en esa ejecución.
-- **Consulta a CoinGecko:** se obtuvo HTTP 200 con las tres cotizaciones. Ante
-  respuestas HTTP 429 en consultas repetidas, se completaron los recorridos del
-  navegador reproduciendo la respuesta real guardada.
-- **GitHub y Vercel:** commit de entrega preparado localmente. Pendientes el push,
-  el despliegue y la verificación de los recorridos desde la URL pública.
+- **Pruebas y build (10 de diciembre de 2026):** pasaron las 6 pruebas de
+  `npm run test`. `npm run build` generó la carpeta `dist` y se comprobó
+  el build local con `npm run preview`.
+- **Producción (11 de diciembre de 2026):** se publicó el proyecto en Vercel.
+  Se comprobó la carga de la página principal y la recarga de un detalle.
+- **Cotizaciones y recorridos:** CoinGecko respondió correctamente al inicio y
+  devolvió HTTP 429 en algunas consultas repetidas. Con una respuesta real
+  guardada se completó la verificación del formulario, la navegación y la
+  persistencia de favoritos en móvil y escritorio.
